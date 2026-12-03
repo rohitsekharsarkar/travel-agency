@@ -22,9 +22,9 @@ public final class AuthDtos {
             @NotBlank String password) {
     }
 
-    public record UserResponse(Long id, String name, String email) {
-        static UserResponse from(User user) {
-            return new UserResponse(user.getId(), user.getName(), user.getEmail());
+    public record UserResponse(Long id, String name, String email, String role) {
+        static UserResponse from(User user, String roleName) {
+            return new UserResponse(user.getId(), user.getName(), user.getEmail(), roleName);
         }
     }
 

@@ -6,6 +6,7 @@ import com.ghumakkad.travel.auth.AuthDtos.RegisterRequest;
 import com.ghumakkad.travel.auth.AuthDtos.UserResponse;
 import jakarta.validation.Valid;
 import java.util.Locale;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -24,11 +25,13 @@ public class AuthController {
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final UserRoleRepository userRoles;
 
-    public AuthController(UserRepository users, PasswordEncoder passwordEncoder, JwtService jwtService) {
+    public AuthController(UserRepository users, PasswordEncoder passwordEncoder, JwtService jwtService, UserRoleRepository userRoles) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.userRoles = userRoles;
     }
 
     @PostMapping("/register")
@@ -39,7 +42,8 @@ public class AuthController {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "An account with this email already exists");
         }
         User user = users.save(new User(request.name().trim(), email, passwordEncoder.encode(request.password())));
-        return new AuthResponse(jwtService.createToken(user), UserResponse.from(user));
+        //return new AuthResponse(jwtService.createToken(user), UserResponse.from(user));
+        return toAuthResponse(user);
     }
 
     @PostMapping("/login")
@@ -48,7 +52,8 @@ public class AuthController {
         User user = users.findByEmail(normalise(request.email()))
                 .filter(u -> passwordEncoder.matches(request.password(), u.getPasswordHash()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Wrong email or password"));
-        return new AuthResponse(jwtService.createToken(user), UserResponse.from(user));
+        //return new AuthResponse(jwtService.createToken(user), UserResponse.from(user));
+        return toAuthResponse(user);
     }
 
     /** Needs a valid token. Handy for checking that login works. */
@@ -61,5 +66,15 @@ public class AuthController {
 
     private static String normalise(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private AuthResponse toAuthResponse(User user) {
+        String roleName = userRoles.findById(user.getRoleId())
+        .map(UserRole :: getRoleName)
+        .orElseThrow(() -> new IllegalStateException("No role associated with this user"));
+
+        UserResponse resp = UserResponse.from(user, roleName);
+
+        return new AuthResponse(jwtService.createToken(user), resp);
     }
 }

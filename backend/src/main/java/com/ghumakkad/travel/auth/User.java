@@ -11,7 +11,7 @@ import java.time.Instant;
 @Entity
 @Table(name = "users")
 public class User {
-
+    private static final long DEFAULT_ROLE_ID = 2L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -29,6 +29,10 @@ public class User {
     // Filled in by MySQL (DEFAULT CURRENT_TIMESTAMP).
     @Column(name = "created_at", insertable = false, updatable = false)
     private Instant createdAt;
+    
+    // USER role, see V6__create_user_roles.sql
+    @Column(name = "role_id", nullable = false) 
+    private Long roleId;
 
     protected User() {
     }
@@ -37,6 +41,7 @@ public class User {
         this.name = name;
         this.email = email;
         this.passwordHash = passwordHash;
+        this.roleId = DEFAULT_ROLE_ID;
     }
 
     public Long getId() { return id; }
@@ -44,4 +49,6 @@ public class User {
     public String getEmail() { return email; }
     public String getPasswordHash() { return passwordHash; }
     public Instant getCreatedAt() { return createdAt; }
+    public Long getRoleId() { return roleId;}
+
 }
