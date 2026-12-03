@@ -1,0 +1,230 @@
+/* Login and sign-up pages. Colours match the existing Ghumakkad pages. */
+:root {
+  --auth-ink: #1b3350;
+  --auth-muted: #5b6670;
+  --auth-paper: #fbfaf6;
+  --auth-line: #cfd6d2;
+  --auth-saffron: #e8a838;
+  --auth-saffron-deep: #d4942a;
+  --auth-teal: #1d7a72;
+  --auth-error-bg: #fbeae7;
+  --auth-error-ink: #9c2a1e;
+}
+
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 1rem 5rem;
+}
+
+/* Perforated edge, like the destination stamps on the home page. */
+.auth-card {
+  --hole: 7px;
+  width: 100%;
+  max-width: 26rem;
+  padding: 2.75rem 2.25rem 2.25rem;
+  background: var(--auth-paper);
+  mask:
+    radial-gradient(var(--hole) at var(--hole) var(--hole), #0000 97%, #000)
+      round calc(-1.5 * var(--hole)) calc(-1.5 * var(--hole)) / calc(3 * var(--hole)) calc(3 * var(--hole)),
+    linear-gradient(#000 0 0) 50% / calc(100% - 3 * var(--hole)) calc(100% - 3 * var(--hole)) no-repeat;
+}
+
+.auth-card h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.9rem, 5vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--auth-ink);
+}
+
+.auth-lede {
+  margin: 0 0 2rem;
+  color: var(--auth-muted);
+  line-height: 1.5;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--auth-ink);
+}
+
+.auth-field input {
+  font: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--auth-line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--auth-ink);
+}
+
+.auth-field input:focus-visible {
+  outline: 2px solid var(--auth-saffron);
+  outline-offset: 1px;
+  border-color: var(--auth-saffron);
+}
+
+.auth-hint {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--auth-muted);
+}
+
+.auth-error {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 6px;
+  background: var(--auth-error-bg);
+  color: var(--auth-error-ink);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.auth-submit {
+  margin-top: 0.4rem;
+  padding: 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  background: var(--auth-saffron);
+  color: var(--auth-ink);
+  cursor: pointer;
+}
+
+.auth-submit:hover:not(:disabled) {
+  background: var(--auth-saffron-deep);
+}
+
+.auth-submit:focus-visible {
+  outline: 2px solid var(--auth-ink);
+  outline-offset: 2px;
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.auth-switch {
+  margin: 1.75rem 0 0;
+  text-align: center;
+  color: var(--auth-muted);
+  font-size: 0.95rem;
+}
+
+.auth-switch a {
+  color: var(--auth-teal);
+  font-weight: 600;
+}
+
+/* Header items */
+.auth-nav-link,
+.auth-nav {
+  margin-left: 1.75rem;
+}
+
+.auth-nav-link {
+  font-weight: 600;
+  color: var(--auth-ink);
+  text-decoration: none;
+}
+
+.auth-nav-link:hover {
+  text-decoration: underline;
+}
+
+.auth-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.auth-nav-name {
+  color: var(--auth-muted);
+}
+
+.auth-nav-logout {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--auth-ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--auth-ink);
+  cursor: pointer;
+}
+
+.auth-nav-logout:hover {
+  background: var(--auth-ink);
+  color: var(--auth-paper);
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 2rem 0.75rem 3rem;
+  }
+  .auth-card {
+    padding: 2.25rem 1.5rem 1.75rem;
+  }
+}
+
+/* Home page: hero on the left, login card on the right */
+.home-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: 3rem;
+  align-items: center;
+  /* centre it and match the width of the rest of the page */
+  width: min(100% - 2rem, 69rem);
+  margin-inline: auto;
+}
+
+/* the hero normally centres itself; inside the grid it should just fill its column */
+.home-top .hero {
+  max-width: none;
+  margin: 0;
+  padding-inline: 0;
+}
+
+.home-top .home-login {
+  max-width: none;
+  padding: 2.25rem 1.9rem 1.9rem;
+}
+
+.home-login h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: var(--auth-ink);
+}
+
+.home-login .auth-lede {
+  margin-bottom: 1.5rem;
+}
+
+.home-login-link {
+  color: var(--auth-teal);
+  font-weight: 600;
+}
+
+/* On narrow screens, stack the card under the hero */
+@media (max-width: 900px) {
+  .home-top {
+    grid-template-columns: 1fr;
+  }
+  .home-top .home-login {
+    max-width: 26rem;
+  }
+}
