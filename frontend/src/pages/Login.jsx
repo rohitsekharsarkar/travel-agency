@@ -10,7 +10,11 @@ export default function Login() {
       <div className="auth-card">
         <h1>Welcome back</h1>
         <p className="auth-lede">Log in to pick up where you left off.</p>
-        <LoginForm onSuccess={() => navigate(location.state?.from ?? '/', { replace: true })} />
+        <LoginForm onSuccess={(user) => {
+            const path = user.role === "ADMIN" ? "/admin" : "/";
+            navigate(location.state?.from ?? path, { replace: true });
+          }
+        } />
       </div>
     </section>
   )

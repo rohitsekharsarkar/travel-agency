@@ -16,8 +16,8 @@ export default function LoginForm({ onSuccess }) {
     setError(null)
     setBusy(true)
     try {
-      await login(email, password)
-      if (onSuccess) onSuccess()
+      const user = await login(email, password)
+      if (onSuccess) onSuccess(user)
     } catch (err) {
       setError(err.message)
     } finally {

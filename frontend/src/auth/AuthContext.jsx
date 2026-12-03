@@ -39,7 +39,11 @@ export function AuthProvider({ children }) {
   const value = {
     user: auth?.user ?? null,
     token: auth?.token ?? null,
-    login: async (email, password) => save(await api.login(email, password)),
+    login: async (email, password) => {
+      const data = await api.login(email, password);
+      save(data);
+      return data.user;
+    },
     register: async (name, email, password) => save(await api.register(name, email, password)),
     logout: () => {
       try {
