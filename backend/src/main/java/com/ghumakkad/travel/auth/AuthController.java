@@ -60,7 +60,7 @@ public class AuthController {
     @GetMapping("/me")
     public UserResponse me(Authentication authentication) {
         return users.findByEmail(authentication.getName())
-                .map(UserResponse::from)
+                .map(user -> UserResponse.from(user, roleNameOf(user)))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
     }
 
@@ -69,12 +69,13 @@ public class AuthController {
     }
 
     private AuthResponse toAuthResponse(User user) {
-        String roleName = userRoles.findById(user.getRoleId())
-        .map(UserRole :: getRoleName)
-        .orElseThrow(() -> new IllegalStateException("No role associated with this user"));
-
-        UserResponse resp = UserResponse.from(user, roleName);
-
+        UserResponse resp = UserResponse.from(user, roleNameOf(user));
         return new AuthResponse(jwtService.createToken(user), resp);
+    }
+
+    private String roleNameOf(User user) {
+        return userRoles.findById(user.getRoleId())
+            .map(UserRole::getRoleName)
+            .orElseThrow(() -> new IllegalStateException("No role associated with this user"));
     }
 }
