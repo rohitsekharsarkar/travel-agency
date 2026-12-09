@@ -28,5 +28,5 @@ export default function App() {
         <p>© {new Date().getFullYear()} Ghumakkad Travels, Bengaluru</p>
       </footer>
     </>
-  )
+  );
 }

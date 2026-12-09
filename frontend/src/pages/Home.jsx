@@ -39,23 +39,6 @@ export default function Home() {
             <button type="submit">Search</button>
           </form>
         </section>
-
-        {/* NEW: right column. Login form if logged out, welcome if logged in */}
-        <aside className="auth-card home-login">
-          {user ? (
-            <>
-              <h2>Hi, {user.name.split(' ')[0]}</h2>
-              <p className="auth-lede">You’re logged in. Pick a place below to start planning.</p>
-              <Link className="home-login-link" to="/destinations">Browse all destinations</Link>
-            </>
-          ) : (
-            <>
-              <h2>Log in</h2>
-              <p className="auth-lede">Save places and plan your trips.</p>
-              <LoginForm />
-            </>
-          )}
-        </aside>
       </div>
 
       <section className="section">
