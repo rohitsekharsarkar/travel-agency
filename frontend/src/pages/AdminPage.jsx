@@ -9,12 +9,5 @@ function AdminPage() {
         </div>
     );
 }
-let obj = {
-    r: 34,
-    m: 26,
-    func: function myFunc(number){
-        console.log("the number is: "+number); 
-    }
-}
 
 export default AdminPage;
